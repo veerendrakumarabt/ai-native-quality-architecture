@@ -13,7 +13,7 @@ test.describe('SEPA Payment Checkout Flow', () => {
     `);
 
     await page.getByLabel('Recipient IBAN').fill('DE89 3704 0044 0532 0130 00');
-    await page.getByRole('button', { name: 'Send Payment' }).click();
+    await page.getByRole('button', { name: 'Confirm SEPA Transfer' }).click();
 
     await expect(page.getByRole('status')).toHaveText('Transfer Initiated');
   });
