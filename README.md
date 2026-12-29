@@ -14,7 +14,7 @@ flowchart TD
     C -->|Fail| E[GDPR & PII Sanitization Middleware]
     E -->|Redacts IBANs, Tokens, Emails| F[Gemini Structured RCA Engine]
     F -->|JSON Classification| G[Automated PR Triage Comment]
-    D -->|Anti-Hallucination & Prompt Injection Checks| H[Merge Gate Ready]
+    D -->|Anti-Hallucination & Prompt Injection Checks| H[Merge Gate Ready] ```
 
 ai-native-quality-architecture/
 ├── .github/workflows/quality-gate.yml   # GitHub Actions CI/CD + PR Triage + LLM Eval Gate
