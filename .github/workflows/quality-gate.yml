@@ -21,7 +21,7 @@ jobs:
           node-version: '22'
 
       - name: Install dependencies
-        run: npm ci && npx playwright install --with-deps chromium
+        run: npm install && npx playwright install --with-deps chromium
 
       - name: Run Playwright Tests
         id: playwright
@@ -61,7 +61,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm ci
+      - run: npm install
       - name: Run Promptfoo Security & Hallucination Evals
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
