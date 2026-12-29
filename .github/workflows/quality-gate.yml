@@ -1,0 +1,68 @@
+name: AI-Native Quality Gate
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  e2e-and-ai-triage:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm ci && npx playwright install --with-deps chromium
+
+      - name: Run Playwright Tests
+        id: playwright
+        continue-on-error: true
+        run: npx playwright test
+
+      - name: Run GDPR-Safe AI Failure Triage
+        if: steps.playwright.outcome == 'failure'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: npx tsx scripts/ai-triage.ts
+
+      - name: Post AI Triage Comment on PR
+        if: steps.playwright.outcome == 'failure' && github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            if (fs.existsSync('test-results/triage-summary.json')) {
+              const triage = fs.readFileSync('test-results/triage-summary.json', 'utf8');
+              github.rest.issues.createComment({
+                issue_number: context.issue.number,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                body: `### 🤖 Automated GDPR-Safe AI Failure Triage\n\`\`\`json\n${triage}\n\`\`\``
+              });
+            }
+
+      - name: Fail Job if Tests Failed
+        if: steps.playwright.outcome == 'failure'
+        run: exit 1
+
+  llm-evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: Run Promptfoo Security & Hallucination Evals
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: npx promptfoo eval -c evals/promptfooconfig.yaml --no-cache --ci
