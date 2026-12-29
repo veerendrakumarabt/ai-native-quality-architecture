@@ -65,4 +65,4 @@ jobs:
       - name: Run Promptfoo Security & Hallucination Evals
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: npx promptfoo eval -c evals/promptfooconfig.yaml --no-cache --ci
+        run: npx promptfoo eval -c evals/promptfooconfig.yaml --no-cache -j 1
