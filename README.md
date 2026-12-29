@@ -14,8 +14,14 @@ flowchart TD
     C -->|Fail| E[GDPR & PII Sanitization Middleware]
     E -->|Redacts IBANs, Tokens, Emails| F[Gemini Structured RCA Engine]
     F -->|JSON Classification| G[Automated PR Triage Comment]
-    D -->|Anti-Hallucination & Prompt Injection Checks| H[Merge Gate Ready] ```
+    D -->|Anti-Hallucination & Prompt Injection Checks| H[Merge Gate Ready]
+```
 
+---
+
+## Project Structure
+
+```text
 ai-native-quality-architecture/
 ├── .github/workflows/quality-gate.yml   # GitHub Actions CI/CD + PR Triage + LLM Eval Gate
 ├── .mcp.json                            # Playwright MCP server configuration
@@ -26,7 +32,13 @@ ai-native-quality-architecture/
 ├── playwright.config.ts                 # JSON reporter & trace retention configuration
 ├── tsconfig.json                        # Strict TypeScript 6.0 configuration
 └── README.md                            # Architecture overview & setup guide
+```
 
+---
+
+## Quick Start
+
+```bash
 # 1. Install dependencies & Playwright browser
 npm install
 npx playwright install chromium
@@ -42,3 +54,4 @@ npx tsx scripts/ai-triage.ts
 
 # 5. Run Promptfoo LLM Quality & Security Evaluations
 npx promptfoo eval -c evals/promptfooconfig.yaml --env-file .env --no-cache -j 1
+```
