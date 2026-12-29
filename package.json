@@ -21,6 +21,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
     "@google/genai": "^3.12.0",
+    "avsc": "^5.7.9",
     "promptfoo": "^0.128.0"
   }
 }

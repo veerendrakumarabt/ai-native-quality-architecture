@@ -1,0 +1,13 @@
+{
+  "type": "record",
+  "name": "SepaInstantPaymentInitiated",
+  "namespace": "eu.fintech.payments.events",
+  "fields": [
+    { "name": "eventId", "type": "string" },
+    { "name": "correlationId", "type": "string" },
+    { "name": "amountCents", "type": "long" },
+    { "name": "currency", "type": { "type": "enum", "name": "Currency", "symbols": ["EUR", "SEK", "PLN", "GBP"] } },
+    { "name": "status", "type": { "type": "enum", "name": "PaymentStatus", "symbols": ["INITIATED", "SETTLED", "REJECTED"] } },
+    { "name": "timestampEpochMs", "type": "long" }
+  ]
+}
